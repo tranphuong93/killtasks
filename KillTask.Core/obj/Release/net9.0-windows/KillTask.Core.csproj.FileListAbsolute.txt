@@ -1,0 +1,11 @@
+i:\killtask\KillTask.Core\bin\Release\net9.0-windows\KillTask.Core.deps.json
+i:\killtask\KillTask.Core\bin\Release\net9.0-windows\KillTask.Core.dll
+i:\killtask\KillTask.Core\bin\Release\net9.0-windows\KillTask.Core.pdb
+i:\killtask\KillTask.Core\obj\Release\net9.0-windows\KillTask.Core.GeneratedMSBuildEditorConfig.editorconfig
+i:\killtask\KillTask.Core\obj\Release\net9.0-windows\KillTask.Core.AssemblyInfoInputs.cache
+i:\killtask\KillTask.Core\obj\Release\net9.0-windows\KillTask.Core.AssemblyInfo.cs
+i:\killtask\KillTask.Core\obj\Release\net9.0-windows\KillTask.Core.csproj.CoreCompileInputs.cache
+i:\killtask\KillTask.Core\obj\Release\net9.0-windows\KillTask.Core.dll
+i:\killtask\KillTask.Core\obj\Release\net9.0-windows\refint\KillTask.Core.dll
+i:\killtask\KillTask.Core\obj\Release\net9.0-windows\KillTask.Core.pdb
+i:\killtask\KillTask.Core\obj\Release\net9.0-windows\ref\KillTask.Core.dll

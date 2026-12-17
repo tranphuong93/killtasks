@@ -1,0 +1,285 @@
+<Window x:Class="KillTask.ErrorLookupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:coreServices="clr-namespace:KillTask.Core.Services;assembly=KillTask.Core"
+        Title="Tra cứu lỗi hệ thống &amp; Dịch sang Tiếng Việt"
+        Height="700"
+        Width="1000"
+        MinHeight="540"
+        MinWidth="800"
+        Background="{StaticResource BgPrimary}"
+        Foreground="{StaticResource TextPrimary}"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="🔎 Tra cứu lỗi &amp; Dịch kết quả sang Tiếng Việt"
+                       FontSize="19"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource TextPrimary}" />
+            <TextBlock Text="Tra cứu trực tiếp từ Từ điển Windows nội bộ, Microsoft Learn, Microsoft Q&amp;A và SuperUser, đồng thời tự động dịch sang Tiếng Việt."
+                       FontSize="12.5"
+                       Foreground="{StaticResource TextSecondary}"
+                       TextWrapping="Wrap"
+                       Margin="0,3,0,0" />
+        </StackPanel>
+
+        <!-- Search & Quick Pills -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0"
+                        Background="{StaticResource BgSecondary}"
+                        BorderBrush="{StaticResource BorderSubtle}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="10,6"
+                        Margin="0,0,8,0">
+                    <Grid>
+                        <TextBox x:Name="QueryTextBox"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 Foreground="{StaticResource TextPrimary}"
+                                 CaretBrush="{StaticResource TextPrimary}"
+                                 FontSize="13"
+                                 VerticalContentAlignment="Center"
+                                 KeyDown="QueryTextBox_KeyDown"
+                                 TextChanged="QueryTextBox_TextChanged" />
+                        <TextBlock x:Name="QueryPlaceholder"
+                                   Text="Nhập mã lỗi (vd: 0xc0000005), Event ID (1002), tên DLL (vless.dll) hoặc thông báo lỗi..."
+                                   Foreground="{StaticResource TextMuted}"
+                                   FontSize="12.5"
+                                   VerticalAlignment="Center"
+                                   IsHitTestVisible="False" />
+                    </Grid>
+                </Border>
+
+                <CheckBox x:Name="AutoTranslateCheckBox"
+                          Grid.Column="1"
+                          Content="Dịch sang Tiếng Việt"
+                          IsChecked="True"
+                          FontSize="12.5"
+                          FontWeight="SemiBold"
+                          Foreground="{StaticResource TextPrimary}"
+                          VerticalAlignment="Center"
+                          Margin="0,0,10,0" />
+
+                <Button x:Name="SearchButton"
+                        Grid.Column="2"
+                        Style="{StaticResource PrimaryButton}"
+                        Content="🔎 Tra cứu"
+                        MinWidth="100"
+                        Click="SearchButton_Click" />
+            </Grid>
+
+            <WrapPanel Orientation="Horizontal">
+                <TextBlock Text="Gợi ý nhanh:"
+                           FontSize="12"
+                           Foreground="{StaticResource TextMuted}"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0" />
+                <Button Style="{StaticResource ModernButton}" Content="0xc0000005" Padding="8,3" FontSize="11.5" Margin="0,0,6,0" Click="QuickChip_Click" />
+                <Button Style="{StaticResource ModernButton}" Content="Event ID 1002" Padding="8,3" FontSize="11.5" Margin="0,0,6,0" Click="QuickChip_Click" />
+                <Button Style="{StaticResource ModernButton}" Content="AUDIODG.EXE" Padding="8,3" FontSize="11.5" Margin="0,0,6,0" Click="QuickChip_Click" />
+                <Button Style="{StaticResource ModernButton}" Content="ntdll.dll" Padding="8,3" FontSize="11.5" Margin="0,0,6,0" Click="QuickChip_Click" />
+                <Button Style="{StaticResource ModernButton}" Content="0xe0434352" Padding="8,3" FontSize="11.5" Click="QuickChip_Click" />
+            </WrapPanel>
+        </StackPanel>
+
+        <!-- Results List -->
+        <Border Grid.Row="2"
+                Background="{StaticResource BgCard}"
+                BorderBrush="{StaticResource BorderSubtle}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="6">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock x:Name="StatusText"
+                           Grid.Row="0"
+                           FontSize="12"
+                           Foreground="{StaticResource TextSecondary}"
+                           Margin="6,2,6,6"
+                           Text="Nhập từ khóa lỗi và bấm Tra cứu để xem kết quả từ Microsoft Learn, Q&amp;A và SuperUser." />
+
+                <ListView x:Name="ResultsListView"
+                          Grid.Row="1"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                          ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="Padding" Value="0" />
+                            <Setter Property="Margin" Value="2,3" />
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListViewItem">
+                                        <Border x:Name="Bd"
+                                                Background="#FFFFFF"
+                                                BorderBrush="#E2E8F0"
+                                                BorderThickness="1"
+                                                CornerRadius="6"
+                                                Padding="10,8">
+                                            <ContentPresenter />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#F8FAFC" />
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="#CBD5E1" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListView.ItemContainerStyle>
+
+                    <ListView.ItemTemplate>
+                        <DataTemplate DataType="{x:Type coreServices:ErrorLookupResult}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <Border Background="#EFF6FF"
+                                                BorderBrush="#BFDBFE"
+                                                BorderThickness="1"
+                                                CornerRadius="4"
+                                                Padding="7,2"
+                                                Margin="0,0,8,0">
+                                            <TextBlock Text="{Binding Source}"
+                                                       FontSize="11"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#1D4ED8" />
+                                        </Border>
+                                        <TextBlock Text="Đã dịch sang Tiếng Việt"
+                                                   FontSize="11"
+                                                   Foreground="#15803D"
+                                                   VerticalAlignment="Center"
+                                                   Visibility="{Binding IsTranslated, Converter={StaticResource BoolToVisConverter}}" />
+                                    </StackPanel>
+
+                                    <TextBlock Text="{Binding TranslatedTitle}"
+                                               FontSize="13.5"
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource TextPrimary}"
+                                               TextWrapping="Wrap" />
+
+                                    <TextBlock Text="{Binding OriginalTitle}"
+                                               FontSize="11.5"
+                                               Foreground="{StaticResource TextMuted}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,2,0,0" />
+
+                                    <TextBlock Text="{Binding TranslatedDescription}"
+                                               FontSize="12.5"
+                                               Foreground="{StaticResource TextSecondary}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,5,0,0" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <Button Style="{StaticResource ModernButton}"
+                                            Content="🌐 Mở bài viết"
+                                            Padding="10,5"
+                                            FontSize="11.5"
+                                            Margin="0,0,0,6"
+                                            Tag="{Binding}"
+                                            Click="OpenUrlButton_Click" />
+                                    <Button Style="{StaticResource ModernButton}"
+                                            Content="📋 Sao chép"
+                                            Padding="10,5"
+                                            FontSize="11.5"
+                                            Tag="{Binding}"
+                                            Click="CopyItemButton_Click" />
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Border>
+
+        <!-- Quick Manual Translator Box -->
+        <Border Grid.Row="3"
+                Background="{StaticResource BgSecondary}"
+                BorderBrush="{StaticResource BorderSubtle}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12,10"
+                Margin="0,10,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
+                           Text="🌐 Công cụ dịch nhanh thông báo lỗi (Anh → Việt):"
+                           FontSize="12.5"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextPrimary}"
+                           Margin="0,0,0,6" />
+
+                <Border Grid.Row="1" Grid.Column="0"
+                        Background="#F8FAFC"
+                        BorderBrush="{StaticResource BorderSubtle}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="8,5"
+                        Margin="0,0,8,0">
+                    <TextBox x:Name="TranslateInputBox"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Foreground="{StaticResource TextPrimary}"
+                             FontSize="12.5"
+                             TextWrapping="Wrap"
+                             MaxHeight="60"
+                             VerticalScrollBarVisibility="Auto" />
+                </Border>
+
+                <Button x:Name="TranslateButton"
+                        Grid.Row="1" Grid.Column="1"
+                        Style="{StaticResource PrimaryButton}"
+                        Content="Dịch ngay"
+                        Margin="0,0,8,0"
+                        VerticalAlignment="Center"
+                        Click="TranslateButton_Click" />
+
+                <Button Grid.Row="1" Grid.Column="2"
+                        Style="{StaticResource ModernButton}"
+                        Content="Đóng"
+                        VerticalAlignment="Center"
+                        IsCancel="True" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

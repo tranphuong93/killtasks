@@ -1,0 +1,16 @@
+i:\killtask\App\killtask-cli.exe
+i:\killtask\App\killtask-cli.deps.json
+i:\killtask\App\killtask-cli.runtimeconfig.json
+i:\killtask\App\killtask-cli.dll
+i:\killtask\App\killtask-cli.pdb
+i:\killtask\KillTask.Cli\obj\Release\KillTask.Cli.csproj.AssemblyReference.cache
+i:\killtask\KillTask.Cli\obj\Release\KillTask.Cli.GeneratedMSBuildEditorConfig.editorconfig
+i:\killtask\KillTask.Cli\obj\Release\KillTask.Cli.AssemblyInfoInputs.cache
+i:\killtask\KillTask.Cli\obj\Release\KillTask.Cli.AssemblyInfo.cs
+i:\killtask\KillTask.Cli\obj\Release\KillTask.Cli.csproj.CoreCompileInputs.cache
+i:\killtask\KillTask.Cli\obj\Release\KillTask.A04564A2.Up2Date
+i:\killtask\KillTask.Cli\obj\Release\killtask-cli.dll
+i:\killtask\KillTask.Cli\obj\Release\refint\killtask-cli.dll
+i:\killtask\KillTask.Cli\obj\Release\killtask-cli.pdb
+i:\killtask\KillTask.Cli\obj\Release\KillTask.Cli.genruntimeconfig.cache
+i:\killtask\KillTask.Cli\obj\Release\ref\killtask-cli.dll

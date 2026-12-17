@@ -1,0 +1,61 @@
+<Window x:Class="KillTask.VpnProfileDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tạo mạng ảo / Kết nối VPN mới"
+        Width="460"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BgPrimary}"
+        Foreground="{StaticResource TextPrimary}">
+    <Border Background="{StaticResource BgSecondary}"
+            BorderBrush="{StaticResource BorderSubtle}"
+            BorderThickness="1"
+            CornerRadius="8"
+            Margin="14"
+            Padding="16">
+        <StackPanel>
+            <TextBlock Text="🔐 Tạo cấu hình VPN Windows"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Margin="0,0,0,12" />
+
+            <TextBlock Text="Tên kết nối VPN:" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <TextBox x:Name="NameBox" Padding="8,6" FontSize="13" Margin="0,0,0,10" />
+
+            <TextBlock Text="Địa chỉ máy chủ (IP hoặc tên miền):" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <TextBox x:Name="ServerBox" Padding="8,6" FontSize="13" Margin="0,0,0,10" />
+
+            <TextBlock Text="Loại giao thức VPN (Tunnel Type):" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <ComboBox x:Name="TunnelBox" SelectedIndex="0" Padding="6,5" FontSize="12.5" Margin="0,0,0,10">
+                <ComboBoxItem Content="Automatic" />
+                <ComboBoxItem Content="L2TP" />
+                <ComboBoxItem Content="IKEv2" />
+                <ComboBoxItem Content="SSTP" />
+                <ComboBoxItem Content="PPTP" />
+            </ComboBox>
+
+            <TextBlock Text="Pre-shared key (nếu dùng L2TP/IPsec, bỏ trống nếu không có):" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <TextBox x:Name="PskBox" Padding="8,6" FontSize="12.5" Margin="0,0,0,10" />
+
+            <CheckBox x:Name="SplitTunnelCheck"
+                      Content="Bật Split Tunneling (chỉ định tuyến mạng nội bộ qua VPN)"
+                      FontSize="12"
+                      Foreground="{StaticResource TextSecondary}"
+                      Margin="0,0,0,8" />
+
+            <CheckBox x:Name="RememberConfigCheck"
+                      Content="Ghi nhớ cấu hình VPN này vào Kho lưu trữ"
+                      IsChecked="True"
+                      FontSize="12"
+                      FontWeight="SemiBold"
+                      Foreground="{StaticResource TextPrimary}"
+                      Margin="0,0,0,16" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource ModernButton}" Content="Hủy" MinWidth="80" Margin="0,0,8,0" IsCancel="True" />
+                <Button Style="{StaticResource PrimaryButton}" Content="✓ Tạo VPN" MinWidth="100" IsDefault="True" Click="CreateButton_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
